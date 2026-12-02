@@ -1,0 +1,17 @@
+# Videos e imágenes pesadas locales
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Auxiliares locales de correo y temporales
+insertar_en_outlook.html
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

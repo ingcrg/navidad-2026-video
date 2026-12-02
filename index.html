@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Video Navidad 2026</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0a0a0a;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-wrapper {
+      width: min(90vw, 1280px, calc(90dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #000;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .player-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .corner-controls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .corner-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 20, 20, 0.75);
+      backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      line-height: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .corner-btn:hover {
+      background: rgba(40, 40, 40, 0.92);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="player-wrapper">
+      <iframe
+        id="yt-player"
+        src="https://www.youtube.com/embed/Zy_Egh395P4?autoplay=1&mute=1&rel=0&playsinline=1"
+        title="Reproductor de YouTube"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </main>
+
+  <div class="corner-controls">
+    <button type="button" id="unmute-btn" class="corner-btn">Activar sonido</button>
+    <a class="corner-btn" href="https://youtu.be/Zy_Egh395P4" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+  </div>
+
+  <script>
+    const unmuteBtn = document.getElementById("unmute-btn");
+    const player = document.getElementById("yt-player");
+
+    unmuteBtn.addEventListener("click", () => {
+      player.src = "https://www.youtube.com/embed/Zy_Egh395P4?autoplay=1&mute=0&rel=0&playsinline=1";
+      unmuteBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
