@@ -82,7 +82,7 @@
     <div class="player-wrapper">
       <iframe
         id="yt-player"
-        src="https://www.youtube.com/embed/ENUrYmpdhXA?autoplay=1&mute=0&rel=0&playsinline=1"
+        src="https://www.youtube.com/embed/ENUrYmpdhXA?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1"
         title="Reproductor de YouTube"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -92,16 +92,46 @@
   </main>
 
   <div class="corner-controls">
-    <button type="button" id="unmute-btn" class="corner-btn">Activar sonido</button>
+    <button type="button" id="unmute-btn" class="corner-btn" style="display: none;">Activar sonido</button>
     <a class="corner-btn" href="https://youtu.be/ENUrYmpdhXA" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
   </div>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const unmuteBtn = document.getElementById("unmute-btn");
-    const player = document.getElementById("yt-player");
+    let ytPlayer;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("yt-player", {
+        events: {
+          onReady: (event) => {
+            const p = event.target;
+            p.unMute();
+            p.setVolume(100);
+            p.playVideo();
+
+            setTimeout(() => {
+              const state = p.getPlayerState();
+              if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING) {
+                p.mute();
+                p.playVideo();
+                unmuteBtn.style.display = "inline-block";
+              }
+            }, 600);
+          }
+        }
+      });
+    }
 
     unmuteBtn.addEventListener("click", () => {
-      player.src = "https://www.youtube.com/embed/ENUrYmpdhXA?autoplay=1&mute=0&rel=0&playsinline=1";
+      if (ytPlayer && typeof ytPlayer.unMute === "function") {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        ytPlayer.playVideo();
+      } else {
+        document.getElementById("yt-player").src =
+          "https://www.youtube.com/embed/ENUrYmpdhXA?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1";
+      }
       unmuteBtn.style.display = "none";
     });
   </script>
